@@ -1,0 +1,28 @@
+name: FastAPI CI
+
+on:
+  push:
+    branches: [ "server" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+
+    - name: 🐍 Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: 📦 Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: ▶️ Run FastAPI app
+      run: |
+        uvicorn main:app --host 127.0.0.1 --port 8000 &
+        sleep 5
+        curl http://127.0.0.1:8000
